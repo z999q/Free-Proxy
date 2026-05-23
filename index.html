@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Proxy | Ultimate Internet Freedom</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0e27;
+            --bg-darker: #050811;
+            --surface: #1a1f3a;
+            --surface-light: #252d4a;
+            --border: #363d5c;
+            --primary: #00d084;
+            --primary-light: #00ff99;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --text: #e8eef7;
+            --text-muted: #9ca3af;
+            --danger: #ff4757;
+            --success: #2ed573;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 50%, #1a1f3a 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 208, 132, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            margin-bottom: 2rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 208, 132, 0.3), inset 0 -2px 10px rgba(0, 0, 0, 0.2);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 20px 60px rgba(0, 208, 132, 0.3), inset 0 -2px 10px rgba(0, 0, 0, 0.2); }
+            50% { box-shadow: 0 20px 80px rgba(0, 208, 132, 0.5), inset 0 -2px 10px rgba(0, 0, 0, 0.2); }
+        }
+
+        .logo svg {
+            width: 60px;
+            height: 60px;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideDown 1s ease-out;
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 1rem auto 3rem;
+            line-height: 1.8;
+            animation: slideDown 1.2s ease-out;
+        }
+
+        .tagline .highlight {
+            color: var(--primary-light);
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 3rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            background: rgba(26, 31, 58, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 208, 132, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            color: var(--text-muted);
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        input {
+            width: 100%;
+            padding: 1.2rem 1.2rem 1.2rem 3rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: var(--surface-light);
+            box-shadow: 0 0 0 3px rgba(0, 208, 132, 0.1);
+        }
+
+        button {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border: none;
+            border-radius: 14px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            box-shadow: 0 10px 30px rgba(0, 208, 132, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 208, 132, 0.3);
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 3rem;
+            color: #fff;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(37, 45, 74, 0.5) 0%, rgba(26, 31, 58, 0.5) 100%);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 18px;
+            text-align: left;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0, 208, 132, 0.1) 0%, transparent 100%);
+            transition: top 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            background: linear-gradient(135deg, rgba(37, 45, 74, 0.8) 0%, rgba(26, 31, 58, 0.8) 100%);
+            box-shadow: 0 20px 60px rgba(0, 208, 132, 0.15);
+        }
+
+        .feature-card:hover::before {
+            top: 0;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(0, 208, 132, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border: 1px solid rgba(0, 208, 132, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .feature-title {
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .feature-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 208, 132, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin: 3rem 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                padding: 4rem 1.5rem 3rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            .logo svg {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-container {
+                padding: 1rem;
+            }
+
+            input {
+                padding: 1rem 1rem 1rem 2.5rem;
+                font-size: 16px;
+            }
+
+            button {
+                padding: 1rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+                letter-spacing: -1px;
+            }
+
+            .tagline {
+                font-size: 0.95rem;
+            }
+
+            .logo {
+                width: 70px;
+                height: 70px;
+            }
+
+            .logo svg {
+                width: 45px;
+                height: 45px;
+            }
+
+            .feature-card {
+                padding: 1.5rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading State */
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Ghost with tech elements -->
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        <circle cx="9" cy="12" r="1.5" stroke-width="1.5"></circle>
+                        <circle cx="15" cy="12" r="1.5" stroke-width="1.5"></circle>
+                    </svg>
+                </div>
+            </div>
+            <h1>Ghost Proxy</h1>
+            <p class="tagline">
+                Experience true <span class="highlight">digital freedom</span>. Bypass restrictions, eliminate tracking, and browse with absolute <span class="highlight">anonymity</span>.
+            </p>
+        </header>
+
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="query" 
+                        placeholder="Enter web address or search query..."
+                        autofocus 
+                        autocomplete="off" 
+                        spellcheck="false"
+                    />
+                </div>
+                <button onclick="navigate()" id="launchBtn">
+                    Launch
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="error-message" id="errorMessage"></div>
+        </section>
+
+        <section class="features-section">
+            <h2 class="section-title">Powerful Security Features</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">Military-Grade Encryption</h3>
+                    <p class="feature-desc">All traffic encrypted with AES-256. Your data remains completely secure and unreadable to ISPs and network monitors.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">👻</div>
+                    <h3 class="feature-title">Complete Anonymity</h3>
+                    <p class="feature-desc">Spoof your device fingerprint, WebGL rendering, and Canvas hashes. Become completely invisible to tracking algorithms.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Lightning Fast Speed</h3>
+                    <p class="feature-desc">Optimized for performance. Navigate the web at full speed without sacrificing your security or privacy.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚫</div>
+                    <h3 class="feature-title">Zero Logs Policy</h3>
+                    <p class="feature-desc">Completely stateless operation. We never store, track, or retain any information about your browsing activity.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3 class="feature-title">Global Access</h3>
+                    <p class="feature-desc">Access content from anywhere in the world. Bypass geo-restrictions and censorship with ease.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3 class="feature-title">Advanced Controls</h3>
+                    <p class="feature-desc">Fine-grained privacy settings. Control exactly what data gets blocked and what stays protected.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>256-bit</h3>
+                    <p>AES Encryption</p>
+                </div>
+                <div class="stat-item">
+                    <h3>∞</h3>
+                    <p>Zero Logs</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Anonymous</p>
+                </div>
+                <div class="stat-item">
+                    <h3>&lt;50ms</h3>
+                    <p>Response Time</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ghost Proxy. Reclaim your digital freedom. | All rights reserved.</p>
+    </footer>
+
+    <script>
+        // =========================================================
+        // IMPORTANT: REPLACE THIS WITH YOUR CLOUDFLARE WORKER URL
+        // =========================================================
+        const WORKER_URL = "https://private-proxy.iostislend.workers.dev"; // <-- CHANGE THIS
+
+        const queryInput = document.getElementById('query');
+        const launchBtn = document.getElementById('launchBtn');
+        const errorMessage = document.getElementById('errorMessage');
+
+        function validateInput(input) {
+            if (!input.trim()) {
+                showError('Please enter a web address or search query');
+                return false;
+            }
+            return true;
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            setTimeout(() => {
+                errorMessage.classList.remove('show');
+            }, 3000);
+        }
+
+        function navigate() {
+            const input = queryInput.value.trim();
+            
+            if (!validateInput(input)) {
+                return;
+            }
+
+            launchBtn.disabled = true;
+            launchBtn.textContent = 'Loading...';
+
+            try {
+                // Redirect traffic to the secure Cloudflare Worker
+                window.location.href = WORKER_URL + '/route?url=' + encodeURIComponent(input);
+            } catch (error) {
+                showError('Connection failed. Please try again.');
+                launchBtn.disabled = false;
+                launchBtn.innerHTML = `Launch <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`;
+            }
+        }
+
+        // Allow pressing Enter to trigger the search
+        queryInput.addEventListener('keypress', e => {
+            if (e.key === 'Enter') {
+                navigate();
+            }
+        });
+
+        // Clear error when user starts typing
+        queryInput.addEventListener('input', () => {
+            errorMessage.classList.remove('show');
+        });
+    </script>
+</body>
+</html>
